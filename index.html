@@ -225,6 +225,14 @@
             color: #d8bd83;
         }
 
+        .search-description {
+            color: #ffffff;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 0 auto 22px;
+            max-width: 650px;
+        }
+
         .search-inner h2 {
             font-family: "Cormorant Garamond", serif;
             color: white;
@@ -413,7 +421,7 @@
             text-decoration: none;
             color: var(--burgundy);
             font-family: "DM Mono", monospace;
-            font-size: 11px;
+            font-size: 12px;
             letter-spacing: 1px;
         }
 
@@ -656,7 +664,7 @@
 
     gap: 15px;
 
-    padding: 14px 25px;
+    padding: 17px 30px;
 
     background: var(--burgundy);
 
@@ -666,11 +674,12 @@
 
     font-family: "DM Mono", monospace;
 
-    font-size: 10px;
+    font-size: 12px;
 
     text-transform: uppercase;
 
     letter-spacing: 1px;
+    min-height: 48px;
 
     transition:
         background 0.2s ease,
@@ -918,7 +927,7 @@
 
     gap: 15px;
 
-    padding: 14px 25px;
+    padding: 17px 30px;
 
     background: var(--burgundy);
 
@@ -928,11 +937,12 @@
 
     font-family: "DM Mono", monospace;
 
-    font-size: 10px;
+    font-size: 12px;
 
     text-transform: uppercase;
 
     letter-spacing: 1px;
+    min-height: 48px;
 
     transition:
         background 0.2s ease,
@@ -1679,13 +1689,13 @@
         <div class="logo">Maria Ierullo</div>
 
         <ul>
-            <li><a href="#story">Her Story</a></li>
-            <li><a href="#stories">Stories</a></li>
-            <li><a href="#timeline">Journey</a></li>
-            <li><a href="#gallery">Gallery</a></li>
-            <li><a href="archive.html">Archive</a></li>
-            <li><a href="bibliography.html">Bibliography</a></li>
+            <li><a href="#story">Overview</a></li>
+            <li><a href="#stories">Her Contributions</a></li>
+            <li><a href="#timeline">Timeline</a></li>
+            <li><a href="#gallery">Photographs</a></li>
+            <li><a href="archive.html">Historical Archive</a></li>
             <li><a href="#poetry">Poetry</a></li>
+            <li><a href="bibliography.html">Sources</a></li>
         </ul>
     </nav>
 
@@ -1741,8 +1751,7 @@
         <h2>Search Maria's Story</h2>
 
         <p class="search-description">
-            Search across the stories, timeline, photographs, and
-            historical records featured on this site.
+            Search stories, timeline milestones, photographs, and historical records.
         </p>
 
         <div class="search-box">
@@ -1816,7 +1825,7 @@
                 in Ottawa.
             </p>
             <a class="story-link" href="archive.html?topic=real-estate">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -1828,7 +1837,7 @@
                 volunteering at the Civic Hospital's prenatal clinic.
             </p>
             <a class="story-link" href="archive.html?topic=prenatal">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -1841,7 +1850,7 @@
                 institutions.
             </p>
             <a class="story-link" href="archive.html?topic=court-interpreter">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -1854,7 +1863,7 @@
                 in her community.
             </p>
             <a class="story-link" href="archive.html?topic=community-advocate">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -1866,7 +1875,7 @@
                 part of the values that shaped her service to others.
             </p>
             <a class="story-link" href="archive.html?topic=faith">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -1879,7 +1888,7 @@
                 to be remembered.
             </p>
             <a class="story-link" href="archive.html?topic=legacy">
-                EXPLORE THE RECORD →
+                VIEW RELATED RECORDS →
             </a>
         </article>
 
@@ -2310,7 +2319,7 @@
         <div class="gallery-more">
 
         <a href="gallery.html" class="gallery-button">
-            See the Full Gallery
+            Explore the Photo Gallery
             <span>→</span>
         </a>
 
@@ -2433,7 +2442,7 @@
     <div class="archive-more">
 
         <a href="archive.html" class="archive-button">
-            See the Full Archive
+            Browse Historical Records
             <span>→</span>
         </a>
 
@@ -2626,7 +2635,8 @@ const searchResult = document.getElementById("searchResult");
 const searchablePages = [
     { url: "index.html", label: "Home" },
     { url: "archive.html", label: "Historical Archive" },
-    { url: "bibliography.html", label: "Bibliography" }
+    { url: "bibliography.html", label: "Sources" },
+    { url: "gallery.html", label: "Photo Gallery" }
 ];
 
 let searchRequest = 0;

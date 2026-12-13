@@ -1,21 +1,17 @@
+<!DOCTYPE html><!DOCTYPE html>
 <!DOCTYPE html>
+
+<!DOCTYPE html>
+
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Photo Gallery | Maria Ierullo</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Mono:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
-          rel="stylesheet">
-
-    <style>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Photo Gallery | Maria Ierullo</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&amp;family=DM+Mono:wght@300;400;500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<style>
 
         /* =========================
            VARIABLES
@@ -449,10 +445,20 @@
 
         @media (max-width: 850px) {
 
-            nav ul {
-                display: none;
+            nav {
+                height: auto;
+                min-height: 80px;
+                padding: 16px 6%;
+                flex-wrap: wrap;
+                gap: 12px 20px;
             }
 
+            nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px 16px;
+                justify-content: center;
+            }
 
             .photo-grid {
                 grid-template-columns: repeat(2, 1fr);
@@ -484,163 +490,105 @@
 
         }
 
-    </style>
+    
 
+        .gallery-count {
+            margin: 0 0 24px;
+            color: var(--muted);
+            font-family: "DM Mono", monospace;
+            font-size: 11px;
+            letter-spacing: .4px;
+        }
+
+        .photo-unavailable {
+            display: flex;
+            min-height: 360px;
+            align-items: center;
+            justify-content: center;
+            padding: 28px;
+            color: var(--muted);
+            background: var(--cream);
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .photo-search-index { display: none !important; }
+</style>
 </head>
-
-
 <body>
-
-
-    <!-- =========================
+<!-- =========================
          NAVIGATION
     ========================= -->
-
-    <nav>
-
-        <div class="logo">
-            Maria Ierullo
-        </div>
-
-        <ul>
-
-            <li>
-                <a href="index.html#story">
-                    Her Story
-                </a>
-            </li>
-
-            <li>
-                <a href="index.html#achievements">
-                    Achievements
-                </a>
-            </li>
-
-            <li>
-                <a href="index.html#timeline">
-                    Journey
-                </a>
-            </li>
-
-            <li>
-                <a href="index.html#archive">
-                    Archive
-                </a>
-            </li>
-
-        </ul>
-
-    </nav>
-
-
-
-    <!-- =========================
+<nav aria-label="Main navigation"><div class="logo"><a href="index.html" style="color:inherit;text-decoration:none;">Maria Ierullo</a></div>
+<ul>
+<li><a href="index.html#story">Overview</a></li>
+<li><a href="index.html#stories">Her Contributions</a></li>
+<li><a href="index.html#timeline">Timeline</a></li>
+<li><a aria-current="page" href="index.html#gallery">Photographs</a></li>
+<li><a href="archive.html">Historical Archive</a></li>
+<li><a href="index.html#poetry">Poetry</a></li>
+<li><a href="bibliography.html">Sources</a></li>
+</ul></nav>
+<!-- =========================
          HEADER
     ========================= -->
-
-    <header class="gallery-header">
-
-        <div class="eyebrow">
+<header class="gallery-header">
+<div class="eyebrow">
             Photographic Record
         </div>
-
-        <h1>
-            Her Life<br>
+<h1>
+            Her Life<br/>
             in Pictures.
         </h1>
-
-        <p>
+<p>
             A collection of photographs preserving moments
             from Maria's life, work, family and community.
         </p>
-
-    </header>
-
-
-
-    <!-- =========================
+</header>
+<!-- =========================
          BACK LINK
     ========================= -->
-
-    <div class="back-link-wrapper">
-
-        <a href="index.html#gallery" class="back-link">
+<div class="back-link-wrapper">
+<a class="back-link" href="index.html#gallery">
             ← Back to Maria's Story
         </a>
-
-    </div>
-
-
-
-    <!-- =========================
+</div>
+<!-- =========================
          GALLERY
     ========================= -->
-
-    <main class="gallery-container">
-
-        <div class="photo-grid" id="photoGrid">
-            <!-- Photos are automatically inserted here -->
-        </div>
-
-    </main>
-
-
-
-    <!-- =========================
+<main class="gallery-container">
+<p class="gallery-count" id="galleryCount">118 photographs in the collection · Listed in the existing filename order; undated photographs have not been assigned invented dates.</p><div class="photo-grid" id="photoGrid">
+<!-- Photos are automatically inserted here -->
+</div>
+</main>
+<!-- =========================
          LIGHTBOX
     ========================= -->
-
-    <div class="lightbox" id="lightbox">
-
-        <button
-            class="lightbox-close"
-            id="lightboxClose"
-            aria-label="Close photograph">
+<div class="lightbox" id="lightbox">
+<button aria-label="Close photograph" class="lightbox-close" id="lightboxClose">
             ×
         </button>
-
-        <div class="lightbox-content">
-
-            <img
-                id="lightboxImage"
-                src=""
-                alt=""
-            >
-
-            <div
-                class="lightbox-caption"
-                id="lightboxCaption">
-            </div>
-
-        </div>
-
-    </div>
-
-
-
-    <!-- =========================
+<div class="lightbox-content">
+<img alt="" id="lightboxImage" src=""/>
+<div class="lightbox-caption" id="lightboxCaption">
+</div>
+</div>
+</div>
+<!-- =========================
          FOOTER
     ========================= -->
-
-    <footer>
-
-        <h2>
+<footer>
+<h2>
             The legacy continues.
         </h2>
-
-        <p>
+<p>
             In memory of Maria Ierullo
         </p>
-
-    </footer>
-
-
-
-    <!-- =========================
+</footer>
+<!-- =========================
          JAVASCRIPT
     ========================= -->
-
-    <script>
+<script>
 
         /*
          * ==========================================
@@ -681,7 +629,7 @@
             },
             {
                 file:"maria-006.jpg",
-                description:"An article reminising about Maria's work throughout her life."
+                description:"An article reminiscing about Maria's work throughout her life."
             },
             {
                 file:"maria-007.jpg",
@@ -1037,7 +985,7 @@
             },
             {
                 file:"maria-122.jpg",
-                description:"Maria Ierullo with Tony Lafero at an museum exhibit honouring her."
+                description:"Maria Ierullo with Tony Lafero at a museum exhibition honouring her."
             },
             {
                 file:"maria-123.jpg",
@@ -1147,33 +1095,37 @@
         const gallery = document.getElementById("photoGrid");
 
         photos.forEach((photo, index) => {
-
             const card = document.createElement("article");
             card.className = "photo-card";
 
-            card.innerHTML = `
-                <div class="photo-image">
-                    <img
-                        src="gallery/${photo.file}"
-                        alt="${photo.description}"
-                        loading="lazy"
-                    >
-                </div>
-            `;
+            const imageWrapper = document.createElement("div");
+            imageWrapper.className = "photo-image";
 
-    /*
-     * Clicking a photograph opens
-     * the lightbox with its description.
-     */
-    card.addEventListener("click", () => {
-        openLightbox(
-            `gallery/${photo.file}`,
-            photo.description
-        );
-    });
+            const image = document.createElement("img");
+            image.src = `gallery/${photo.file}`;
+            image.alt = photo.description;
+            image.loading = index < 9 ? "eager" : "lazy";
+            image.decoding = "async";
+            image.addEventListener("error", () => {
+                const fallback = document.createElement("div");
+                fallback.className = "photo-unavailable";
+                fallback.textContent = photo.description + " (Photograph file unavailable)";
+                image.replaceWith(fallback);
+            }, { once: true });
+            imageWrapper.appendChild(image);
 
-    gallery.appendChild(card);
-});
+            const number = document.createElement("div");
+            number.className = "photo-number";
+            number.textContent = `Photograph ${String(index + 1).padStart(3, "0")}`;
+
+            card.append(imageWrapper, number);
+            card.addEventListener("click", () => {
+                if (image.isConnected && image.complete && image.naturalWidth > 0) {
+                    openLightbox(`gallery/${photo.file}`, photo.description);
+                }
+            });
+            gallery.appendChild(card);
+        });
 
 
 /*
@@ -1245,8 +1197,13 @@ document.addEventListener("keydown", (event) => {
 });
 
     </script>
-
-<script src="site-search.js" defer></script>
-</body>
-
+<script defer="" src="site-search.js"></script>
+<section aria-label="Photo descriptions" class="photo-search-index" hidden="True"><ul><li>Photograph 001: Maria Ierullo's husband Vincenzo Ierullo (Jimmy).</li><li>Photograph 002: Maria Ierullo with her daughter Angela, son-in-law Italo Tiezzi and friends John Dorner and Joel Dorner (2004).</li><li>Photograph 003: Maria Ierullo's first house on 12 Pamilla Street, bought by her mother Angela in 1928.</li><li>Photograph 004: An article about Maria Ierullo's work as a real estate broker.</li><li>Photograph 005: An article reminiscing about Maria's work throughout her life.</li><li>Photograph 006: An interview with Maria Ierullo about her life and work.</li><li>Photograph 007: An article discussing the exhibit honouring Maria at the museum of civilisation.</li><li>Photograph 008: Maria's real estate office 237 Rochester street and home 102 Willow St (corner of Willow and Rochester) (moved in July 1959).</li><li>Photograph 009: A teenage Maria pictured with her beloved dog Michael (1930s).</li><li>Photograph 010: A monument in Little Italy honouring Maria Ierullo and her mother Angela Parotta for their contributions to the community.</li><li>Photograph 011: A monument in Little Italy honouring Maria Ierullo and her mother Angela Parotta for their contributions to the community.</li><li>Photograph 012: A monument in Little Italy honouring Maria Ierullo and her mother Angela Parotta for their contributions to the community.</li><li>Photograph 013: A monument in Little Italy honouring Maria Ierullo and her mother Angela Parotta for their contributions to the community.</li><li>Photograph 014: Maria with her daughter Angela receiving a Papal Blessing Parchment from Nuncio and Archbishop Luigi Ventura (St. Anthony's day, June 2003).</li><li>Photograph 015: Maria with longtime friend Maime Cook [Imbessi] (Christmas).</li><li>Photograph 016: Maria Ierullo with close family (Christmas 2003).</li><li>Photograph 017: Maria Ierullo with her daughter Angela and museum curator, Mauro Peressini, in front of her exhibit, which is honouring her work, at the museum of civilisation (Presenza, June 13th 2003).</li><li>Photograph 018: Maria in front of her exhibit honouring her life's work at the museum of civilisation (Presenza, June 13th 2003).</li><li>Photograph 019: Young Maria with her uncle Bruno (maternal uncle, mid 1920s).</li><li>Photograph 020: Maria with Tony Lofaro in front of her exhibit honouring her life's work at the museum of civilisation (Presenza, June 13th 2003)..</li><li>Photograph 021: Maria Ierullo with her mother Angela Parottaat Dow's Lake (Late 1930's).</li><li>Photograph 022: Young Maria Ierullo with her mother Angela Parotta (1920's).</li><li>Photograph 023: Maria Ierullo at Filo for the Italian Canadian Women of the Village being recognized with lifetime award (Women's day, March 24th 2003).</li><li>Photograph 024: Maria Ierullo at a family wedding.</li><li>Photograph 025: Maria Ierullo with her son of law Italo Tiezzi (St. Anothy's Day Celebration June 2003).</li><li>Photograph 026: Maria with MonSeigneur at St. Patrick's nat Dow's Lake (Late 1930's)rsing home as well as her daughter Angela and family friends (2003-2004).</li><li>Photograph 027: Maria Ierullo with Father Paul and Archbishop Marcel André J. Gervais during the St. Anthony's Parade at Maria's home to giving her a blesing(St. Anthony's day June 1999).</li><li>Photograph 028: Maria Ierullo with her daughter Angela at 102 Willow Street (1999).</li><li>Photograph 029: Maria Ierullo with Tony and Gina Lafero on her birthday (2004).</li><li>Photograph 030: Maria Ierullo with her daughter Angela and friend Jackie Chevrier at St. Patrick's nursing home (Christmas 2003).</li><li>Photograph 031: Maria Ierullo with her husband Vincenzo (Jimmy) and Jimmy's family at their 25th wedding celebration (1975).</li><li>Photograph 032: Maria Ierullo and her husband Vincenzo (Jimmy) celebrating their wedding anniversary with his brother Cesare and his wife Francis (1980s).</li><li>Photograph 033: Maria Ierullo with her husband Vincenzo (Jimmy) at their 25th wedding anniversary celebration (1975).</li><li>Photograph 034: Maria Ierullo with her husband Vincenzo (Jimmy) at the Ierullo annual family gathering in Belleville (1970s).</li><li>Photograph 035: Maria Ierullo.</li><li>Photograph 036: Maria Ierullo with her husband Vincenzo (Jimmy) at their 25th wedding anniversary (1975).</li><li>Photograph 037: Maria Ierullo with Father Paul at St. Patrick's nursing home (2003).</li><li>Photograph 038: Maria Ierullo with her daughter Angela at St. Patrick's nursing home  prior to the launch of Presenza (June 2003).</li><li>Photograph 039: Maria Ierullo with her husband Vincenzo (Jimmy) on their wedding day at St. Anthony's Church (August 12th 1950).</li><li>Photograph 040: Maria Ierullo with clergy members at St. Patrick's nursing home (St. Anthony's Day Celebration June 2003).</li><li>Photograph 041: Maria Ierullo with her Father Paul receiving her Papal Blessing Parchment (St. Anthony's Day Celebration June 2003).</li><li>Photograph 042: Maria Ierullo with her daughter Angela as well as Nuncio and Archbishop Luigi Ventura receiving her Papal Blessing Parchment (St. Anthony's Day Celebration June 2003).</li><li>Photograph 043: Maria Ierullo celebrating her daughter Angela's 50th birthday (July 2004).</li><li>Photograph 044: Maria Ierullo at St. Patrick's nursing home (2005).</li><li>Photograph 045: Maria Ierullo with the statue of the Blessed Mary (2002).</li><li>Photograph 046: Maria Ierullo with her niece, Lori and nephew Roberto at St. Patrick's nursing home (2004).</li><li>Photograph 047: Maria Ierullo at a family gathering (refer to other family gathering picnic).</li><li>Photograph 048: Maria Ierullo with Father Paul and fellow recipient, Angelo Licari, of the Papal Blessing Parchment (St. Anthony's Day June 2003).</li><li>Photograph 049: Maria Ierullo with a Bishop receiving her Papal Blessing Parchment (Nnico).</li><li>Photograph 050: Maria Ierullo with a nephew Roberto Ierullo at St. Patrick's nursing home for her birthday celebration (April 2004).</li><li>Photograph 051: Young Maria Ierullo enjoying the Ottawa winter (1930s).</li><li>Photograph 052: Maria Ierullo with her daughter Angela and close family friends (November 2004).</li><li>Photograph 053: Maria Ierullo with a dear childhood (1920s) friend (sister) Angie Rizzo (Dinardo) celebrating her 90th birthday (2004).</li><li>Photograph 054: Maria Ierullo at St. Patrick's nursing home Chapel (2003).</li><li>Photograph 055: Maria Ierullo Ariella Hostetter and family at St. Patrick's nursing home (2003).</li><li>Photograph 056: Young Maria Ierullo when she first got to Canada in Riverbend dam Québec (1926).</li><li>Photograph 057: Maria Ierullo with her mother, Angela Parotta, during their first winter in Riverbend dam Québec.</li><li>Photograph 058: Maria Ierullo (1970s).</li><li>Photograph 059: Maria Ierullo's uncle Bruno, who first welcomed them to Canada in Riverbend dam Québec (1926).</li><li>Photograph 060: Maria Ierullo's husband Vincenzo (Jimmy) (late 1930s, early 1940s).</li><li>Photograph 061: Young Maria Ierullo with a friend at 21 Pamilla (1920s).</li><li>Photograph 062: Maria Ierullo with a friend (1940s).</li><li>Photograph 063: Young Maria Ierullo enjoying her childhood (1920s).</li><li>Photograph 064: Young Maria Ierullo in front of her garden (1950s).</li><li>Photograph 065: Maria Ierullo's mother Angela Parotta (1920s).</li><li>Photograph 066: Young Maria Ierullo at her first house with her husband (1950s).</li><li>Photograph 067: A happy young Maria Ierullo (1920s).</li><li>Photograph 068: Maria Ierullo's mother Angela Parotta (1920s).</li><li>Photograph 069: Maria Ierullo's mother Angela Parotta (1920s).</li><li>Photograph 070: Maria Ierullo's poetry work (early 1930s).</li><li>Photograph 071: Maria Ierullo's poetry work (early 1930s).</li><li>Photograph 072: Maria Ierullo's poetry work (early 1930s).</li><li>Photograph 073: Maria Ierullo's poetry work, At Mass (early 1930s).</li><li>Photograph 074: Maria Ierullo's poetry work, Our Canadian Pines (early 1930s).</li><li>Photograph 075: Maria Ierullo's poetry work, Nature's Symphony (early 1930s).</li><li>Photograph 076: Maria Ierullo's poetry work, Prayers (early 1930s).</li><li>Photograph 077: Maria Ierullo's poetry work, A Pilgrims's Prayer (early 1930s).</li><li>Photograph 078: Maria Ierullo's poetry work, In Loving Memory of Grandma (Mrs. Beakau) (early 1930s).</li><li>Photograph 079: Maria Ierullo's poetry work, Seamen (early 1930s).</li><li>Photograph 080: Maria Ierullo's poetry work, Betty (early 1930s).</li><li>Photograph 081: Maria Ierullo's poetry work, The Blind (early 1930s).</li><li>Photograph 082: Maria Ierullo's poetry work (early 1930s).</li><li>Photograph 083: Maria Ierullo's poetry work, He's Only a Boy (early 1930s).</li><li>Photograph 084: Maria Ierullo's poetry work, March On To Victory (early 1930s).</li><li>Photograph 085: Maria Ierullo's poetry work, An Old Lady (early 1930s).</li><li>Photograph 086: Maria Ierullo's poetry work, A Mother's Heart (early 1930s).</li><li>Photograph 087: Maria Ierullo's poetry work, God's Guiding Hand (early 1930s).</li><li>Photograph 088: Maria Ierullo's poetry work, This Remember (early 1930s).</li><li>Photograph 089: Maria Ierullo's poetry work, You (early 1930s).</li><li>Photograph 090: Maria Ierullo's poetry work, Little Joe (early 1930s).</li><li>Photograph 091: Young Maria Ierullo (1940s).</li><li>Photograph 092: Young Maria Ierullo in front of her garden (early 1950s).</li><li>Photograph 093: Young Maria Ierullo pictured by a professional photographer and painted with watercolours.</li><li>Photograph 094: Maria Ierullo with Tony Lafero at a museum exhibition honouring her.</li><li>Photograph 095: Young Maria Ierullo enjoying the water.</li><li>Photograph 096: Young Maria Ierullo in front of her garden.</li><li>Photograph 097: Young Maria Ierullo.</li><li>Photograph 098: Young Maria Ierullo in downtown Ottawa.</li><li>Photograph 099: Young Maria Ierullo with her mother Angela Parrotta.</li><li>Photograph 100: Young Maria Ierullo with a family member.</li><li>Photograph 101: Maria Ierullo with a her husband Vincenzo (Jimmy).</li><li>Photograph 102: Maria Ierullo with a her husband Vincenzo (Jimmy).</li><li>Photograph 103: Young Maria Ierullo.</li><li>Photograph 104: Maria Ierullo with her husband Vincenzo (Jimmy).</li><li>Photograph 105: Young Maria Ierullo with her maternal grandmother.</li><li>Photograph 106: Maria Ierullo enjoying the countryside.</li><li>Photograph 107: Maria Ierullo with her husband Vincenzo (Jimmy).</li><li>Photograph 108: Maria Ierullo with her family.</li><li>Photograph 109: Maria Ierullo with her family.</li><li>Photograph 110: Maria Ierullo with her husband Vincenzo (Jimmy) and her daughter Angela.</li><li>Photograph 111: Maria Ierullo with at her family members' wedding.</li><li>Photograph 112: Maria Ierullo with a family member.</li><li>Photograph 113: Maria Ierullo with her longtime childhood friend Maime (Christmas 2003).</li><li>Photograph 114: Maria Ierullo with her family.</li><li>Photograph 115: Maria Ierullo with her family member at her wedding.</li><li>Photograph 116: Maria Ierullo with her longtime childhood friend Maime.</li><li>Photograph 117: Maria Ierullo with her family at a wedding.</li><li>Photograph 118: Maria Ierullo with her beloved cat, Ginger.</li></ul></section></body>
 </html>
+
+    search.addEventListener('input', filterSources);
+
+    filterSources();
+
+  
+<script defer="" src="site-search.js"></script>
